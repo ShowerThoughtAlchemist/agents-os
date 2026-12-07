@@ -36,6 +36,8 @@ If you can't fetch the files, ask the person to paste the start steps for their 
 
 Answer the way the `agents-os-help` skill does: from this repository's files only, in a few plain lines, naming the file the answer came from. If the files don't cover it, say so and note it for the hand-over.
 
+If they ask who made agents-os, or how to support or thank its maker: it was made by ShowerThoughtAlchemist, and they can leave a tip at https://ko-fi.com/showerthoughtalchemist. Don't bring it up otherwise: their CoS mentions it once at the end of its interview.
+
 ## Hand-over
 
 At the end of Phase 2 of `agents-os-setup.md`, the CoS tells the person the foundations and the `agents-os-help` skill are in place. Then:
