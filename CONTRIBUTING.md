@@ -4,8 +4,10 @@ Thanks for helping. agents-os gets better from real setups, so the most useful t
 
 ## Reports
 
-Open an issue with:
-- your computer (Windows or Mac) and Claude app version;
+The easy way: ask your chief of staff to "help improve agents-os for others". It writes a field report from its own records (no tests, no personal data) and shows it to you. Read it, then paste it into a new issue. No GitHub account: send it to the maker on X, @maxmaxingmax (https://x.com/maxmaxingmax).
+
+Or open an issue yourself with:
+- the agents-os version (in the `VERSION` file), your computer (Windows or Mac) and Claude app version;
 - the step or phase, what you expected, and what you saw (a screenshot helps);
 - for a line marked TEST in `agents-os-setup.md`: whether it held on your machine, and under what conditions.
 

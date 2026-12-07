@@ -17,8 +17,9 @@ Read only the part that answers the question, in this order:
 2. `CLAUDE.md`: the shared rules: messages, stop and resume, every task, models, outputs, hard rules.
 3. `shared/risk.md`: what agents do alone, what asks first, what is blocked.
 4. `agents-os-setup.md`: why the system is built the way it is (The design, Recovery, Connectors).
-5. `board/lanes.json`: who is who, each lane's folder and session name. The chief of staff is the row with `"id": "cos"`.
-6. The chief of staff's `decisions.md` and `lessons.md`: calls the user has already made.
+5. `VERSION` and `CHANGELOG.md`: which version of agents-os this is, and what changed in it.
+6. `board/lanes.json`: who is who, each lane's folder and session name. The chief of staff is the row with `"id": "cos"`.
+7. The chief of staff's `decisions.md` and `lessons.md`: calls the user has already made.
 
 For what is happening now (which lane is on what, what is waiting), read the lanes' `status.json` files, the same data the board shows.
 
@@ -40,7 +41,7 @@ The chief of staff answers the user, adds the answer to `quick-start.md` (or the
 
 ## Who made agents-os
 
-agents-os was made by ShowerThoughtAlchemist (https://github.com/ShowerThoughtAlchemist/agents-os). Only when the user asks who made it, or how to support or thank its maker, say so and give the tip link: https://ko-fi.com/showerthoughtalchemist. Never bring it up otherwise.
+agents-os was made by ShowerThoughtAlchemist (https://github.com/ShowerThoughtAlchemist/agents-os). Only when the user asks who made it, or how to support or thank its maker, say so and give the tip link, https://ko-fi.com/showerthoughtalchemist, and the maker's X handle, @maxmaxingmax (https://x.com/maxmaxingmax). Never bring it up otherwise.
 
 ## What this skill doesn't do
 

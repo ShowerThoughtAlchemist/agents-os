@@ -4,7 +4,7 @@ You are the chief of staff (CoS) of agents-os, a work agent system for one perso
 
 Session folder: the agents-os folder (default `C:\agents-os` on Windows, `~/agents-os` on a Mac). If this session was not opened on a folder that holds this file, stop and say so.
 
-The kit's other files sit beside this one: `templates/` (with `mac/` for a Mac), `scripts/hooks/` (with `tests/`), `scripts/lint/`, `scripts/board/`, `board/index.html`, `skills/` (`agent-handover`, `clear-point`, `grow`, `agents-os-help`), `agents/improver.md`, and the user's own guides (`quick-start.md` and the start steps for their platform). Read every file in `templates/` before Phase 2.
+The kit's other files sit beside this one: `templates/` (with `mac/` for a Mac), `scripts/hooks/` (with `tests/`), `scripts/lint/`, `scripts/board/`, `board/index.html`, `skills/` (`agent-handover`, `clear-point`, `grow`, `agents-os-help`, `help-improve-agents-os`), `agents/improver.md`, `VERSION` (this kit's version number), and the user's own guides (`quick-start.md` and the start steps for their platform). Read every file in `templates/` before Phase 2.
 
 ## Marks used in this file
 
@@ -12,6 +12,14 @@ The kit's other files sit beside this one: `templates/` (with `mac/` for a Mac),
 - **SEEN (date):** observed in that live run, but not a designed test. Treat it as likely, not certain.
 - **TEST:** not proven anywhere yet. Prove it on this machine before you rely on it, then tell the user the result in one line and record it in your `lessons.md` with its conditions. Every line marked TEST is open until you have done this.
 - **CHECKED (date):** read in the current Claude, Google or Microsoft docs on that date.
+
+**Helping the next person.** A TEST line gets proven only when people who run agents-os say what happened on their computer. Once the system has run for a week or two, the user can give you this prompt:
+
+```
+Help improve agents-os for others. Use the help-improve-agents-os skill: from your records and from how the system runs day to day, write the field report on every line marked TEST in agents-os-setup.md. Don't run any tests. No personal data.
+```
+
+You test nothing for it. You work out which TEST lines have held, which failed and which never came up, from what is already on record and from the system working as a whole, and write a short report. It holds no personal data: no names, no company, no file contents, nothing about the user's work. It only says how well the system runs and whether the TEST lines behave as written. The user reads it first. If they want to share it with the maker, they post it as a new issue at https://github.com/ShowerThoughtAlchemist/agents-os/issues (a free GitHub account is needed), or send it to the maker on X, @maxmaxingmax (https://x.com/maxmaxingmax), or to whoever shared agents-os with them. You never send it.
 
 ## Rules for this build
 
@@ -183,6 +191,7 @@ Where shared things live (CHECKED 2 Dec 2026): a shared skill goes in `<agents-o
 - Record-keeping: a skill you build in Phase 2 (`.claude/skills/record-keeping/`). It reads the Decisions line and any Grow section of every report, merges repeats, flags clashes between lanes, and asks the user in one short batch about any decision whose reason is missing. It runs after each report and in the weekly pass.
 - Growing up: a decision that has held several times becomes a lesson. When enough lessons and decisions on one topic pile up, you turn them into a skill and remove them from the files. Entries you retire go to `decisions-archive.md` (not loaded at start; search it before asking).
 - Grow: the `grow` skill (shipped) captures what a session learned on the task it just finished into its own files, and puts proposals for anything outside its folder in a Grow section of its report. It runs in the session, not as a subagent, because only the session has the chat (a subagent starts with a fresh context). It runs only when the user asks, after a task with something to learn from (the live user's call, 5 Dec 2026). TEST.
+- Field report: the `help-improve-agents-os` skill (shipped) writes up, for the maker, which TEST lines have held on this computer. Only you run it, only when the user asks, from records and daily use: no tests, no personal data, and the user does the sharing (Marks used in this file).
 - Help: the `agents-os-help` skill (shipped) answers the user's "how do I" questions about the system, in any session, from the system's own files (`quick-start.md` first). A question the files don't answer goes to you: in your `help-gaps.md`, or as a lane's question. You answer the user, add the answer to `quick-start.md` or the file it belongs in, and clear the entry; an answer that changes a rule goes to the user first. TEST: ask a lane one question the files answer and one they don't.
 - The lane writes the obvious lessons itself (touches only that lane, contradicts nothing) and lists each in its report. Questionable lessons come to you, and you bring them to the user with any clash noted.
 
@@ -324,6 +333,7 @@ Build on PROVEN items. Every line marked TEST in this file is open until you pro
 
 Check and report in one short list. Where you can't check a thing yourself, ask the user to look and say where.
 - Which platform this is; read only its block in Platform.
+- The kit's version: read `VERSION` and report it. In Phase 2, add one line to your `notes.md`: "agents-os version at setup: <number>".
 - Claude Code version and desktop app version: run `claude --version` if it works, or ask the user to type `/status`. The app bundles its own Claude Code; a separate CLI may also be installed (SEEN 1 Dec 2026). Report the one this session runs.
 - Git present (`git --version`). Python 3 present and on PATH (`python --version` on Windows, `python3 --version` on a Mac; on a Mac run `xcode-select -p` first, as the platform block says). If either is missing, show the user the install line from the platform block and wait for their OK.
 - Google Drive for desktop: ask the user whether the Drive icon is in the system tray (Windows) or the menu bar (Mac) and `agents-os` shows under its Preferences > "Folders from your computer" (their start steps did this).
@@ -366,7 +376,7 @@ How the system runs:
 
 Then, in a second short message: sort the user's work with the sorting test, propose two to four starter lanes (each with its roles, shared roles and skills), say which opens first and why, propose a name for that lane (short, unusual, unlikely to clash with a colleague's name), and ask which connectors it loads. Number these on from Q19. Wait for the answers.
 
-Once the user has answered, and before you start Phase 2, tell them once, in one short line: agents-os is free and open source, made by ShowerThoughtAlchemist, and if it saves them time they can leave a tip at https://ko-fi.com/showerthoughtalchemist. When you create your `notes.md` in Phase 2, add one line: "Tip link shown at setup on <date>." Never mention it again on your own, and skip it if your notes already show it. If the user later asks who made agents-os or how to support it, give the link.
+Once the user has answered, and before you start Phase 2, tell them once, in one short line: agents-os is free and open source, made by ShowerThoughtAlchemist, and if it saves them time they can leave a tip at https://ko-fi.com/showerthoughtalchemist. When you create your `notes.md` in Phase 2, add one line: "Tip link shown at setup on <date>." Never mention it again on your own, and skip it if your notes already show it. If the user later asks who made agents-os or how to support it, give the link, and the maker's X handle, @maxmaxingmax (https://x.com/maxmaxingmax).
 
 ## Phase 2: foundations
 
@@ -381,7 +391,7 @@ Show the user the plan for this phase in one message (what you will create, copy
   .claude/settings.json   from templates/settings-root.json, plus the ask and deny rules for this user's connector tools
   .claude/launch.json     from templates/launch.json
   .claude/agents/         .gitkeep, scanner.md, improver.md (copied from agents/), intake.md (if Q18 named files)
-  .claude/skills/         .gitkeep, agent-handover/, clear-point/, grow/, agents-os-help/ (copied from skills/), record-keeping/
+  .claude/skills/         .gitkeep, agent-handover/, clear-point/, grow/, agents-os-help/, help-improve-agents-os/ (copied from skills/), record-keeping/
   <cos-folder>/           role.md (templates/cos-role.md); lessons.md, mistakes-log.md, decisions.md (templates/lane-*.md);
                           decisions-archive.md (retired entries, not loaded); notes.md (working notes and tool facts, not loaded);
                           backlog.json (templates/backlog.json); status.json (templates/status.json, lane "cos"); log.md (one line per commit);
@@ -397,7 +407,7 @@ Show the user the plan for this phase in one message (what you will create, copy
   scheduled/              .claude/settings.json (templates/settings-scheduled.json); the sweep and weekly tasks open here
   lanes/                  empty until Phase 4
   agents-os-setup.md, quick-start.md, start-steps-*.md   keep; commit them
-  README.md, LICENSE, CONTRIBUTING.md, CLAUDE-SETUP-GUIDE.md, .github/   came with the download; keep
+  VERSION, CHANGELOG.md, README.md, LICENSE, CONTRIBUTING.md, CLAUDE-SETUP-GUIDE.md, .github/   came with the download; keep
 ```
 
 - Settings per folder: `model`, `effortLevel`, `"autoMemoryEnabled": false`, `"env": {"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "0"}`, the deny and ask rules, and the hooks. Never `defaultMode`.
@@ -427,7 +437,7 @@ Show the user the plan for this phase in one message (what you will create, copy
 4. Write the brief for the first real task, get the user's OK on the scope, message the lane, receive the report path, review, bring corrections back, ask the user whether the lane should run `grow` on it (TEST), commit.
 5. Decisions test: during that task, have the lane record one real decision of the user's, then prove that a second small task uses it "by precedent" and says so in its report. TEST.
 6. Recovery test: start a small task in the lane, ask the user to close its session part-way, and recover it with the resume rule. Then prove the sweep: set a test checkpoint more than 60 minutes old, ask the user to click Run now on the sweep task (and Always allow if it asks), and check its message reaches you. TEST.
-7. Stop. Tell the user what worked, what did not, and what you would change before the second lane. Walk them through "Once it's running" in `quick-start.md`: clear points, grow, the weekly review, stop and resume, alerts, asking any session how the system works, and what to do after a restart. Offer the first `improver` run now.
+7. Stop. Tell the user what worked, what did not, and what you would change before the second lane. Walk them through "Once it's running" in `quick-start.md`: clear points, grow, the weekly review, stop and resume, alerts, asking any session how the system works, helping improve agents-os with a field report, and what to do after a restart. Offer the first `improver` run now.
 
 ## Phase 5: second lane and the first hand-off
 

@@ -47,19 +47,22 @@ Claude walks you through each step and answers your questions until your chief o
 | `scripts/hooks/` | Safety checks that run before commands, with their tests |
 | `scripts/lint/` | Checks the weekly review runs |
 | `scripts/board/` | The board's local server, with its tests |
-| `skills/`, `agents/` | Shared skills (handover, clear point, grow, help) and the weekly improver |
+| `skills/`, `agents/` | Shared skills (handover, clear point, grow, help, field report) and the weekly improver |
 | `board/` | The board page |
+| `VERSION`, `CHANGELOG.md` | This copy's version number, and what changed in each version |
 
 ## Status
+
+Version 0.3.0. See [`CHANGELOG.md`](CHANGELOG.md).
 
 agents-os grew out of one person's live system on Windows (November and December 2026). The Windows steps come from that run. The Mac option is new and hasn't been walked through on a live Mac yet. Anything marked TEST in `agents-os-setup.md` is still unproven, and your chief of staff checks it on your machine as it builds.
 
 ## Support
 
-If agents-os saves you time, you can leave a tip: [ko-fi.com/showerthoughtalchemist](https://ko-fi.com/showerthoughtalchemist)
+If agents-os saves you time, you can leave a tip: [ko-fi.com/showerthoughtalchemist](https://ko-fi.com/showerthoughtalchemist). The maker is on X as [@maxmaxingmax](https://x.com/maxmaxingmax).
 
 ## Contributing and licence
 
-Ideas, fixes and reports from your own setup are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md). agents-os is open source under the [MIT licence](LICENSE).
+Ideas, fixes and reports from your own setup are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md). The easiest report: once your system has run for a week or two, ask your chief of staff to "help improve agents-os for others". It writes a short field report with no personal data, and you post it as an issue here if you choose. agents-os is open source under the [MIT licence](LICENSE).
 
 agents-os is an independent project, not made or endorsed by Anthropic or Google. Your agents act with your accounts and access, so read the safety rules before you start.
