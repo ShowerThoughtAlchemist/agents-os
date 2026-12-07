@@ -31,7 +31,7 @@ Claude walks you through each step and answers your questions until your chief o
 
 - **Chief of staff:** one long-lived session you talk to. It scopes the work, writes briefs, reviews results and keeps the rules.
 - **Lanes:** one session per specialist part of your job, opened as work arrives. A lane plans and checks; subagents do the work.
-- **Memory in files:** every agent keeps short lessons, decisions and a mistakes log, so what you teach it stays.
+- **Memory in files:** every agent keeps short lessons, decisions and a mistakes log, so what you teach it stays. Each agent also notes what a task taught it, and the chief of staff checks those notes before they become rules.
 - **A board:** one page in the app shows what every agent is doing and what is waiting for you.
 - **Safety:** agents never send, post, share or delete without asking you. Hooks and deny rules block the risky things outright. See [`templates/risk.md`](templates/risk.md).
 - **Backup:** your agents-os folder syncs to Google Drive, and Git keeps the history on your computer.

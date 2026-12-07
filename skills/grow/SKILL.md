@@ -11,7 +11,7 @@ Only this session knows what happened in it. Grow puts that into your files befo
 
 Only when the user asks for it, because a task has something to learn from: in your session, or through the chief of staff, who sends a short brief naming the task. Never on your own.
 
-Without grow, the usual rules still hold: log a mistake when you name it, and put the user's preferences and tool facts straight into lessons (CLAUDE.md, Every task).
+Without grow, the usual rules still hold: log a mistake when you name it, put the user's preferences and tool facts straight into lessons, and run capture at the end of the task (CLAUDE.md, Every task). Capture is light and runs on its own. Grow is the deep pass, with the user there to ask.
 
 Getting ready for a clear is the clear-point skill, not grow.
 
@@ -25,7 +25,7 @@ Getting ready for a clear is the clear-point skill, not grow.
    - how a tool, source, site or format behaved, where your files don't already say it;
    - a rule or skill that was wrong, unclear or missing;
    - what worked well and should be done the same way next time.
-3. Read `notes.md`, and any of your lessons, decisions or mistakes log that changed since you read them at the start of the task, so nothing goes in twice. Don't reread the rest.
+3. Read `notes.md` and `candidates.md`, and any of your lessons, decisions or mistakes log that changed since you read them at the start of the task, so nothing goes in twice. Don't reread the rest.
 4. Sort each item into one place (table below) and write it.
 5. Read back each file you changed and check every entry is there.
 6. Add a Grow section (format below) at the end of the task's report. If the task has no report, write it to `reports/YYYY-MM-DD-grow-<topic>.md`. A lane then sends the chief of staff `report: <path>`.
@@ -40,6 +40,7 @@ Getting ready for a clear is the clear-point skill, not grow.
 | A mistake | `mistakes-log.md` | it should be there already (CLAUDE.md: log it when you name it). If not, add it now marked "late entry". If it repeats an earlier entry, say so in both and add or sharpen the lesson |
 | Detail on a source, platform, format or tool (reference, not a rule) | `notes.md` | under its topic heading |
 | Where the work stands | `status.json` | grow leaves `step` at `grow`; the basic loop then sets done and the report path |
+| Something you only worked out: the user did not say it and no check proved it | `candidates.md` | one line, as the file's header says. If it is already there, raise its count |
 | Anything outside your folder: CLAUDE.md, a shared skill, a template, `shared/`, another lane, the chief of staff's files | the report's Grow section | a proposal for the chief of staff, with the file and the exact text you suggest. Never edit it yourself |
 
 The chief of staff sorts the same way into its own folder. It owns the shared files: it applies a change the user has already decided, and takes anything new to the user as a question.

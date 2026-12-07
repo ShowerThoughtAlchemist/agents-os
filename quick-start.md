@@ -22,7 +22,8 @@
 Talk to your CoS. It plans the work, hands it to lanes, and brings you only what needs you. A few things you can ask for by name, in any session:
 
 - **"Clear point."** When a session's chat gets long (the app warns that its context is nearly full), ask that session for a clear point, or ask your CoS to get one from a lane. It saves everything to its files first, then gives you a short prompt. Type `/clear` in that session and paste the prompt: it carries on with the same task, with a fresh chat. Use this instead of letting the app squash the chat.
-- **"Grow."** After a task where you corrected things or chose between options, ask the session to grow. It writes what it learned into its own files, so the next task starts better. It never runs on its own.
+- **Learning on its own.** At the end of every task, each agent notes what the task seemed to teach. Nothing becomes a rule until your CoS has checked it. Once a week your CoS shows you what it approved, and you can overturn any of it. It asks you about the ones that need your call.
+- **"Grow."** After a task where you corrected things or chose between options, ask the session to grow. It writes what it learned into its own files, so the next task starts better. It is the deeper version of the step above, and it never runs on its own.
 - **The weekly review.** Once a week your CoS runs the improver, a helper that reads every rule and note in the system and finds clashes, repeats and stale entries. Your CoS brings you the changes it proposes, each explained. Nothing changes until you say yes. You can also ask for one any time.
 - **"Stop all" and "resume."** Stop every lane safely: each one finishes the step it is on first. Say "resume" to start them again.
 - **Handover.** Only for moving work to a new session or another lane on purpose (a new model, for example). Your CoS starts it; you rarely need it.

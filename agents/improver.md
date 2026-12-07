@@ -22,8 +22,8 @@ First what changed since the last run: `git -C <root> log --since=<date> --stat`
 The chief of staff's folder is the `folder` of the `cos` row in `board/lanes.json`.
 
 - Shared: `CLAUDE.md`, `shared/*.md`, `templates/*`, root `.claude/skills/*/SKILL.md` and `.claude/agents/*.md`.
-- The chief of staff: `role.md`, `lessons.md`, `decisions.md`, `mistakes-log.md`, `notes.md` in its folder. Read `decisions-archive.md` only to check a clash.
-- Each lane in `board/lanes.json` whose folder exists: `CLAUDE.md`, `role.md`, `lessons.md`, `decisions.md`, `mistakes-log.md`, `notes.md`, and its `.claude/skills/` and `.claude/agents/`.
+- The chief of staff: `role.md`, `lessons.md`, `decisions.md`, `mistakes-log.md`, `candidates.md`, `notes.md` in its folder. Read `decisions-archive.md` only to check a clash.
+- Each lane in `board/lanes.json` whose folder exists: `CLAUDE.md`, `role.md`, `lessons.md`, `decisions.md`, `mistakes-log.md`, `candidates.md`, `notes.md`, and its `.claude/skills/` and `.claude/agents/`.
 - Since the last run: the chief of staff's `log.md`, every lane's `reports/` (above all each Grow section and its proposals), and the chief of staff's `handoffs/`. Also the chief of staff's `help-gaps.md`: any question still open goes in your report.
 
 Skip run data, sheets, `work/` folders and `published/` content.
@@ -43,6 +43,8 @@ Run these before you read for meaning, and quote their output:
    - the same lesson in two or more lanes: propose moving it to CLAUDE.md;
    - a correction from the user since the last run that didn't become a rule;
    - a Grow proposal in a report that no one acted on;
+   - a candidate still open after two weeks, or counted twice and still open;
+   - an entry in a lessons file that the user did not say and no check proved, and that never passed through `candidates.md`;
    - a rule the mistakes logs show isn't followed: say why it fails.
 3. **Stale:** superseded by a later decision; a fact no longer true (a path, a session name, a tool, a test now done); a parked item whose reason has passed.
 4. **Repeats:** the same rule in two places. Propose one home, and a pointer or a cut.

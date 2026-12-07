@@ -11,6 +11,6 @@
 - Spend: <tool and actual amount, or none>
 - Decisions: made with <user-name>: <entry>. By precedent: <entry used>.
 - Lessons written: <entries>
-- Lessons proposed: <entries>
+- Candidates: <entries added to `candidates.md` or counted again; or "none", and why in a few words>
 - Mistakes logged: <entries>
 - For <user-name>: <what they must do or decide, and what it blocks>

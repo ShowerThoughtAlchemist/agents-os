@@ -2,6 +2,18 @@
 
 The version of a copy of agents-os is in its `VERSION` file. Numbers are MAJOR.MINOR.PATCH: a new middle number can change how things work, and a new last number is fixes only.
 
+## 0.4.0 (7 Dec 2026)
+
+Changed
+- Learning now starts on its own. Every task ends with a capture step: the session notes what the task seemed to teach in a new file, `candidates.md`, which is never loaded at start. The chief of staff checks each note before it becomes a lesson, and once a week shows you what it approved. Before, a lane wrote obvious lessons itself and deeper learning waited for you to ask for `grow`.
+- The report's "Lessons proposed" line is now "Candidates".
+
+Added
+- `templates/lane-candidates.md`.
+- The improver looks for candidates left open, and for lessons that skipped the check.
+
+If you already run agents-os: give your chief of staff this file and ask it to apply 0.4.0. It needs the new template, the changed lines in `CLAUDE.md`, its own role and the report template, and a `candidates.md` in its own folder and in each lane's.
+
 ## 0.3.0 (7 Dec 2026)
 
 The first numbered version. Earlier versions carried no number.

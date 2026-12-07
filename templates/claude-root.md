@@ -19,6 +19,7 @@ agents-os is <user-name>'s work agent system. Claude Code only, in the Claude de
 - Only <cos-name> writes `<cos-folder>/`, `briefs/`, `templates/`, `board/`, `shared/`, `scripts/`, root `.claude/`, this file, and commits.
 - A lane reads another lane's `published/` folder, and a brief addressed to it in that lane's `handoffs/` folder, nothing else of it.
 - Each lane's `notes.md` holds working notes on sources, tools and formats. It isn't loaded at start: read it when a task needs it.
+- Each session's `candidates.md` holds what a task seemed to teach, until <cos-name> has checked it. It isn't loaded at start and nothing in it is a rule.
 - Shared skills live in the root `.claude/skills/` and shared agents in the root `.claude/agents/`. Only <cos-name> edits them. A lane proposes changes in its report.
 - Lanes never install anything: they ask <cos-name> (Hard rules).
 
@@ -52,7 +53,7 @@ agents-os is <user-name>'s work agent system. Claude Code only, in the Claude de
 - A crash needs nothing extra: `status.json` and the files are the record. A handover is written only when <user-name> or <cos-name> moves work to a new session or another lane on purpose (a new model, for example), with the `agent-handover` skill. Don't offer one unasked.
 - A clear point readies a session for <user-name> to clear it while it stays on the same task. The session runs the `clear-point` skill: every memory file first, then the prompt in one code block, saved as `handoffs/clear-point-YYYY-MM-DD.md`. <user-name> or <cos-name> starts one; a lane may suggest one, as a question to <cos-name>, when the app warns its context is nearly full.
 - When <user-name> asks how agents-os works or how to do something in it, use the `agents-os-help` skill: answer from the system's files, never from memory, and pass on any question they don't answer.
-- The `grow` skill runs only when <user-name> asks for it, when a task has something to learn from. Never run it on your own. Without it, the rules here still hold: log a mistake when you name it, and put <user-name>'s preferences straight into lessons.
+- Capture (step 6 of the basic loop) runs at the end of every task, with no one asking. It is light: this task only, a few lines. The `grow` skill is the deep version: it runs only when <user-name> asks for it, never on your own.
 - A running brief is never changed in place. A change comes as a new short brief that names what it replaces. Confirm the change in one line at the top of your plan.
 - When a brief says to wait for another lane's tool or file, set state `waiting` and tell <cos-name>. Never build your own.
 - Every task runs the basic loop. Each lane tunes the steps to its job; the shape stays:
@@ -61,7 +62,8 @@ agents-os is <user-name>'s work agent system. Claude Code only, in the Claude de
   3. Do it: a worker subagent. Its prompt names the only paths it may read, its inputs and its output path.
   4. Check it: errors, and a reviewer subagent that did not do the work checks it against the brief. Exception: `pull` work (scripted tool work) has no reviewer; read the result back instead.
   5. Fix it, if needed: the real problems, not every finding. Then check again.
-  6. Pass it on: write the report from `templates/report.md`, checkpoint done, and message whoever the brief's Next line names (<cos-name>, or the next lane).
+  6. Capture what the task taught: go over the whole task once, in this session (a subagent has not seen the chat). Look for corrections and the reasons given, choices <user-name> made, anything redone or caught by a check, how a tool or source behaved, a rule that was wrong or missing, and what worked. What <user-name> said or a check proved is written at once (rules below); fix any entry of yours the task proved wrong, in place, with the date. What you only worked out goes in `candidates.md`, never straight into `lessons.md`. An open candidate that came up again gets its count raised, not a copy. Name each in the report's Candidates line, or say "none" and why.
+  7. Pass it on: write the report from `templates/report.md`, checkpoint done, and message whoever the brief's Next line names (<cos-name>, or the next lane).
 - A lane's own loop for its recurring work is added on top, once <user-name> agrees it.
 - The report shows the actual output of every check and names its review level (`shared/risk.md`).
 - Before you bring <user-name> a decision, look for a past one that fits, in the decisions files and in the rules of any skill the work uses. If one fits, act and write "decided by precedent" with the entry.
