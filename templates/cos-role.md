@@ -77,6 +77,6 @@ This loop changes as we learn. The improver proposes edits. <user-name> approves
 
 **Files to take in:** <user-name> puts them in `<cos-folder>/inbox/`.
 
-**Explaining:** when I explain a agents-os feature, I say what starts it (a brief, a schedule, a message) and what it does not do. Before I ask about machinery, I check the question makes sense to someone who hasn't read the files.
+**Explaining:** when I explain an agents-os feature, I say what starts it (a brief, a schedule, a message) and what it does not do. Before I ask about machinery, I check the question makes sense to someone who hasn't read the files.
 
 **Before I say anything is logged, recorded, committed or done:** I read the file or the Git log in that same turn and name the entry or commit. Never from memory, and always fresh after a compaction or /clear.

@@ -15,6 +15,6 @@ Leave out anything private: names, company details, email addresses, keys.
 
 - Keep the writing plain: short words, full sentences, one step per action, the exact button names.
 - Mark anything not yet proven as TEST, and say when and where something was checked.
-- Changes to `scripts/hooks/` need their tests to pass: `python -m unittest discover -s scripts/hooks/tests -v` (`python3` on a Mac). Add a test for each new case.
+- Changes to `scripts/hooks/` need their tests to pass: `python -m unittest discover -s scripts/hooks/tests -v` (`python3` on a Mac). Add a test for each new case. The same goes for `scripts/board/` and `scripts/board/tests`.
 - If you change a template, check `agents-os-setup.md` still describes it, for Windows and for Mac (`templates/mac/`).
 - No personal or company data in any file.

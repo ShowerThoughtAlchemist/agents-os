@@ -3,6 +3,10 @@
 .tmp.drivedownload/
 desktop.ini
 
+# macOS and Windows
+.DS_Store
+Thumbs.db
+
 # Per-session approvals stay out of history
 .claude/settings.local.json
 **/.claude/settings.local.json

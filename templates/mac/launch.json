@@ -5,13 +5,9 @@
       "name": "board",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8765",
-        "--bind",
-        "127.0.0.1",
-        "--directory",
-        "<agents-os-path>"
+        "-I",
+        "<agents-os-path>/scripts/board/serve.py",
+        "8765"
       ],
       "port": 8765
     }

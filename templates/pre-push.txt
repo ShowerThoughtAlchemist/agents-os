@@ -1,0 +1,6 @@
+#!/bin/sh
+# agents-os: Git history stays on this computer. The chief of staff copies
+# this file to hooks/pre-push in Git's database (the folder beside agents-os,
+# for example agents-os-git). On a Mac it must be executable (chmod +x).
+echo "agents-os: git push is blocked. History stays on this computer." >&2
+exit 1

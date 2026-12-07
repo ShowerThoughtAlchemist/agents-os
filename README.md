@@ -46,6 +46,7 @@ Claude walks you through each step and answers your questions until your chief o
 | `templates/` (with `mac/`) | Files the chief of staff copies and fills in |
 | `scripts/hooks/` | Safety checks that run before commands, with their tests |
 | `scripts/lint/` | Checks the weekly review runs |
+| `scripts/board/` | The board's local server, with its tests |
 | `skills/`, `agents/` | Shared skills (handover, clear point, grow, help) and the weekly improver |
 | `board/` | The board page |
 

@@ -2,8 +2,9 @@
 
 Blocks a Bash or PowerShell command that changes the working folder (cd,
 chdir, pushd, popd, Set-Location, sl, Push-Location, Pop-Location), unless
-the target is the session's own start folder. Wire it with the matcher
-"Bash|PowerShell". Python 3, standard library only, one file.
+the target is the session's own start folder (~/x and $HOME/x count, read
+as the shell reads them). Wire it with the matcher "Bash|PowerShell".
+Python 3, standard library only, one file.
 
 Usage: python -I cd_guard.py <start-folder>
 If the argument is missing, the CLAUDE_PROJECT_DIR env var is used. If that is
@@ -298,6 +299,12 @@ LAUNCHERS = {
     "stdbuf": {"-i", "-o", "-e"},
     "xargs": {"-I", "-n", "-L", "-P", "-d", "-s", "-E", "-a"},
     "watch": {"-n"},
+    "gtimeout": {"-s", "-k"},
+    "noglob": set(),
+    "nocorrect": set(),
+    "xcrun": {"-sdk", "--sdk", "-toolchain", "--toolchain"},
+    "arch": {"-e", "-d", "-arch"},
+    "caffeinate": {"-t", "-w"},
     "bash": {"-o", "-O", "--rcfile", "--init-file"},
     "sh": {"-o"},
     "zsh": {"-o"},
@@ -433,7 +440,7 @@ def norm_dir(path):
     Windows: C:\\x, C:/x, /c/x (Git Bash), /cygdrive/c/x and /mnt/c/x.
     Mac and Linux: any other path starting with /, such as /Users/sam/x.
     Any case, with or without a trailing slash. Relative paths, ~, variables
-    and drive-relative forms like C:x return None.
+    and drive-relative forms like C:x return None (see expand_home for ~).
     """
     p = path.strip()
     m = re.match(r"^/(?:cygdrive/|mnt/)?([A-Za-z])(/.*)?$", p)
@@ -446,7 +453,34 @@ def norm_dir(path):
     return None
 
 
-def cd_allowed(name, args, start):
+HOME_VAR = re.compile(r"^(?:\$HOME|\$\{HOME\})(?=$|[\\/])")
+SETS_HOME = re.compile(r"\bHOME\s*=")
+
+
+def home_folder(cmd):
+    """The user's home folder, or None if unknown or the command sets HOME."""
+    if SETS_HOME.search(cmd):
+        return None
+    home = os.path.expanduser("~")
+    return home if home and home != "~" else None
+
+
+def expand_home(word, home):
+    """A target as the shell expands it: ~/x, $HOME/x and ${HOME}/x become
+    the home folder plus /x. Anything else, or home=None, is left as it is.
+    A quoted ~ is not expanded, as in the shell."""
+    v = word.value
+    if not home:
+        return v
+    if v == "~" or v[:2] in ("~/", "~\\"):
+        if word.qstart is None or word.qstart >= 2:
+            return home + v[1:]
+        return v
+    m = HOME_VAR.match(v)
+    return home + v[m.end():] if m else v
+
+
+def cd_allowed(name, args, start, home=None):
     """True if this folder change targets the start folder exactly."""
     if start is None or name in NO_TARGET_WORDS:
         return False
@@ -469,14 +503,16 @@ def cd_allowed(name, args, start):
             continue  # -ErrorAction Stop
         if v.startswith("-") and len(v) > 1:
             continue  # options such as -P, -L, -Path, -PassThru
-        targets.append(v)
+        targets.append(expand_home(a, home))
     return len(targets) == 1 and norm_dir(targets[0]) == start
 
 
-def changes_folder(cmd, ps, start, depth=0):
+def changes_folder(cmd, ps, start, depth=0, home=None):
     """True if the command line changes the working folder away from start."""
     if depth > MAX_DEPTH:
         return False
+    if depth == 0:
+        home = home_folder(cmd)
     for seg in tokenize(cmd, ps):
         positions, rescans = command_positions(seg.words)
         for p in positions:
@@ -484,10 +520,10 @@ def changes_folder(cmd, ps, start, depth=0):
             if word.lower() in PS_CD_FUNCTIONS:
                 return True
             name = name_of(word)
-            if name in CD_WORDS and not cd_allowed(name, seg.words[p + 1:], start):
+            if name in CD_WORDS and not cd_allowed(name, seg.words[p + 1:], start, home):
                 return True
         for text in rescans:
-            if changes_folder(text, ps, start, depth + 1):
+            if changes_folder(text, ps, start, depth + 1, home):
                 return True
     return False
 

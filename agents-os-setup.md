@@ -4,7 +4,7 @@ You are the chief of staff (CoS) of agents-os, a work agent system for one perso
 
 Session folder: the agents-os folder (default `C:\agents-os` on Windows, `~/agents-os` on a Mac). If this session was not opened on a folder that holds this file, stop and say so.
 
-The kit's other files sit beside this one: `templates/` (with `mac/` for a Mac), `scripts/hooks/` (with `tests/`), `scripts/lint/`, `board/index.html`, `skills/` (`agent-handover`, `clear-point`, `grow`, `agents-os-help`), `agents/improver.md`, and the user's own guides (`quick-start.md` and the start steps for their platform). Read every file in `templates/` before Phase 2.
+The kit's other files sit beside this one: `templates/` (with `mac/` for a Mac), `scripts/hooks/` (with `tests/`), `scripts/lint/`, `scripts/board/`, `board/index.html`, `skills/` (`agent-handover`, `clear-point`, `grow`, `agents-os-help`), `agents/improver.md`, and the user's own guides (`quick-start.md` and the start steps for their platform). Read every file in `templates/` before Phase 2.
 
 ## Marks used in this file
 
@@ -36,7 +36,7 @@ Read only the block for this machine (Phase 0 tells you which). Everything else 
 ### Windows
 
 - Folder `C:\agents-os`. Git's database at `C:\agents-os-git`, outside the synced folder (PROVEN 30 Nov 2026).
-- The shipped templates `templates/settings-*.json` and `templates/launch.json` use `C:\agents-os` and `//c/` paths, and the board strips paths up to `/agents-os/`. If the user's folder has another name or drive, change every one of these in the copies you make, and the `normBrief` line in `board/index.html`.
+- The shipped templates `templates/settings-*.json` and `templates/launch.json` use `C:\agents-os` and `//c/` paths. If the user's folder has another name or drive, change every one of these in the copies you make. The board, its server and the lint scripts find the folder on their own.
 - Path rules use POSIX form: `//c/agents-os/...` (CHECKED 2 Dec 2026; PROVEN 30 Nov 2026).
 - Hooks run in Git Bash when Git for Windows is installed, otherwise PowerShell (CHECKED 2 Dec 2026). The shipped guards use exec form (`"command": "python"` with `args`), which needs a real `python.exe` on PATH (CHECKED 2 Dec 2026). Your SessionStart hook uses `cat`, so it needs Git Bash (PROVEN 30 Nov 2026).
 - Installs, each after the user's OK, from the PowerShell tool:
@@ -51,7 +51,7 @@ Read only the block for this machine (Phase 0 tells you which). Everything else 
 - No sandbox on native Windows (CHECKED 2 Dec 2026). Deny rules, hooks and Auto mode are the only layers.
 - `.claude/settings.local.json` stays beside the session's own `settings.json` (CHECKED 2 Dec 2026). In the live run no such file was written; the app kept approvals in its own per-session list (SEEN 1 Dec 2026).
 - Drive for desktop lives in the system tray, bottom right (CHECKED 2 Dec 2026).
-- Hook tests: `python -m unittest discover -s C:/agents-os/scripts/hooks/tests -v`. All 268 passed on Windows (PROVEN 1 Dec 2026); the 8 Mac-path tests added on 6 Dec are TEST on Windows. Three tests use Windows backslash paths and are skipped on a Mac.
+- Hook tests: `python -m unittest discover -s C:/agents-os/scripts/hooks/tests -v`. All 268 passed on Windows (PROVEN 1 Dec 2026); the 30 tests added on 6 and 7 Dec (Mac paths, `~` and `$HOME`, Mac command wrappers) are TEST on Windows. Three tests use Windows backslash paths and are skipped on a Mac.
 
 ### Mac
 
@@ -61,7 +61,7 @@ Built 6 Dec 2026 from the Windows run and not yet walked through on a live Mac. 
 - Use the files in `templates/mac/` in place of the Windows files with the same names: `settings-root.json`, `settings-lane.json`, `settings-scheduled.json`, `launch.json`, `sweep-prompt.md` and `weekly-prompt.md`. They call `python3`, use `~/` and absolute path rules, and use the Mac clock.
 - Path rules: `~/path` is from home, and an absolute path starts with `//` (CHECKED 2 Dec 2026).
 - The guards use exec form with `python3`. `cd_guard.py` understands Mac paths, and all hook tests pass on a Mac, with three Windows-only tests skipped (CHECKED 6 Dec 2026, on the kit, not a live system). TEST that each guard blocks live after the restart.
-- Installs, each after the user's OK: Apple's Command Line Tools give both Git and Python 3. Run `xcode-select --install`; a box asks the user to click **Install** and agree to the licence, then it downloads for several minutes. Check with `git --version` and `python3 --version`. If Homebrew is already installed, `brew install git python` also works. If the box asks for an administrator password the user doesn't have, stop and give them one line for their IT contact ("Please install Apple's Command Line Tools on my Mac; I need Git and Python for a Claude tool").
+- Installs, each after the user's OK: Apple's Command Line Tools give both Git and Python 3. See whether they are there with `xcode-select -p`, which prints a path when they are. Don't use `git --version` or `python3 --version` for that: on a Mac without the tools, either one opens the install box by itself, before the user has said yes. To install, run `xcode-select --install`; a box asks the user to click **Install** and agree to the licence, then it downloads for several minutes. Check with `git --version` and `python3 --version`. Apple's Python is 3.9, which is enough: the hooks, lint scripts and board server run on 3.9 and later (CHECKED 7 Dec 2026, on Python 3.9 and 3.13). If Homebrew is already installed, `brew install git python` also works. If the box asks for an administrator password the user doesn't have, stop and give them one line for their IT contact ("Please install Apple's Command Line Tools on my Mac; I need Git and Python for a Claude tool").
 - After the installs, the user quits the Claude app (**Claude > Quit Claude**, or Cmd+Q; closing the window only hides it) and opens it again, so the hooks and PATH load.
 - Git needs a name and email before the first commit: `git -C ~/agents-os config user.name "<user-name>"` and `git -C ~/agents-os config user.email "<their work email>"`.
 - Clock for `status.json`: `date -u +%Y-%m-%dT%H:%M:%SZ` in the Bash tool. It gives UTC, which the board and the sweep both read.
@@ -242,9 +242,9 @@ Where shared things live (CHECKED 2 Dec 2026): a shared skill goes in `<agents-o
 
 **Home and backup**
 - agents-os lives in one folder on this computer. Google Drive for desktop syncs the whole folder to the user's Google Drive (their start steps add it). That is the backup of the files.
-- Local Git only, one repo for the whole folder. Git's database sits outside the synced folder, so Drive never syncs Git's own files: a sync engine can upload a half-written repo, make conflict copies or restore an old file, and Git then reports a broken repo. Make it with `git init --separate-git-dir C:/agents-os-git C:/agents-os` (Windows paths; quote them or use forward slashes). On a Mac: `git init --separate-git-dir ~/agents-os-git ~/agents-os`. The `.git` entry in the agents-os folder is then a one-line file pointing to the database (PROVEN 30 Nov 2026).
+- Local Git only, one repo for the whole folder. Git's database sits outside the synced folder, so Drive never syncs Git's own files: a sync engine can upload a half-written repo, make conflict copies or restore an old file, and Git then reports a broken repo. Make it with `git init --separate-git-dir C:/agents-os-git C:/agents-os` (Windows paths; quote them or use forward slashes). On a Mac: `git init --separate-git-dir ~/agents-os-git ~/agents-os`. The `.git` entry in the agents-os folder is then a one-line file pointing to the database (PROVEN 30 Nov 2026). If Phase 0 found the folder already was a Git repo with a remote (it was cloned, not downloaded as a zip), show the user and, with their OK, remove the remote: `git -C <folder> remote remove origin`.
 - Git history is local only. It is not backed up anywhere. If this computer is lost, the files come back from Drive, but the history does not. Tell the user this plainly in Phase 0.
-- Commit by named paths, never `git add -A` (PROVEN 30 Nov 2026: run data slipped into a commit). Each commit message is `<lane>: <reason>`, and the same line goes in your `log.md`. No remote, no GitHub, no push.
+- Commit by named paths, never `git add -A` (PROVEN 30 Nov 2026: run data slipped into a commit). Each commit message is `<lane>: <reason>`, and the same line goes in your `log.md`. No remote, no GitHub, no push. Block pushes in Git itself too: copy `templates/pre-push.txt` to `hooks/pre-push` in Git's database (`C:/agents-os-git/hooks/pre-push`, or `~/agents-os-git/hooks/pre-push`), and on a Mac run `chmod +x` on it. The deny rules only match a command that starts with `git push`, so `git -C <folder> push` gets past them; the hook stops every push (CHECKED 7 Dec 2026 on a test repo; TEST on Windows).
 
 ## Connectors
 
@@ -318,16 +318,16 @@ Each line was checked against code.claude.com/docs on 2 Dec 2026 (Claude Code 2.
 
 ## Proven or not
 
-Build on PROVEN items. Every line marked TEST in this file is open until you prove it here. The main ones, none proven anywhere yet: the sweep and the weekly task, including a scheduled run messaging you by name; the grow and clear-point skills; decided-by-precedent; the recovery test; a direct lane-to-lane hand-off through `handoffs/`; the three-round cap; the improver and intake agents; any restore from Drive; per-lane connector limits; the installs and the Store alias fix; settings against the app's preset; connector IDs per account; the usage tool; the repo root with a pointer file; CLAUDE.md after /clear in a lane; the account memory switch; and every line in the Mac block.
+Build on PROVEN items. Every line marked TEST in this file is open until you prove it here. The main ones, none proven anywhere yet: the sweep and the weekly task, including a scheduled run messaging you by name; the grow and clear-point skills; decided-by-precedent; the recovery test; a direct lane-to-lane hand-off through `handoffs/`; the three-round cap; the improver and intake agents; any restore from Drive; per-lane connector limits; the installs and the Store alias fix; settings against the app's preset; connector IDs per account; the usage tool; the repo root with a pointer file; CLAUDE.md after /clear in a lane; the account memory switch; the board's own server and the pre-push hook (both new on 7 Dec 2026); and every line in the Mac block.
 
 ## Phase 0: preflight
 
 Check and report in one short list. Where you can't check a thing yourself, ask the user to look and say where.
 - Which platform this is; read only its block in Platform.
 - Claude Code version and desktop app version: run `claude --version` if it works, or ask the user to type `/status`. The app bundles its own Claude Code; a separate CLI may also be installed (SEEN 1 Dec 2026). Report the one this session runs.
-- Git present (`git --version`). Python 3 present and on PATH (`python --version` on Windows, `python3 --version` on a Mac). If either is missing, show the user the install line from the platform block and wait for their OK.
+- Git present (`git --version`). Python 3 present and on PATH (`python --version` on Windows, `python3 --version` on a Mac; on a Mac run `xcode-select -p` first, as the platform block says). If either is missing, show the user the install line from the platform block and wait for their OK.
 - Google Drive for desktop: ask the user whether the Drive icon is in the system tray (Windows) or the menu bar (Mac) and `agents-os` shows under its Preferences > "Folders from your computer" (their start steps did this).
-- This folder's contents: the kit files are expected. Whether it is already a Git repo, and what from an earlier setup already exists. Keep what is useful. Do not overwrite existing files without showing the user.
+- This folder's contents: the kit files are expected. Whether it is already a Git repo (if so, whether it has a remote: `git remote -v`), and what from an earlier setup already exists. Keep what is useful. Do not overwrite existing files without showing the user.
 - What this account allows: whether Auto mode is offered in this session's mode picker (ask the user), and which connectors you can see (list your connector tools). Note that custom connectors are usually Owner-only on Team plans, and that file downloads through connectors were blocked in the live account (SEEN 30 Nov 2026).
 - The Claude in Chrome permission setting, if the extension is installed. In the live run it was set to skip all permission checks in every session (SEEN 1 Dec 2026). Ask the user to check it in the extension's settings and tell you; they decide.
 - claude.ai account memory: sessions can read it, and the only switch is account-wide on claude.ai (Settings > Capabilities > Memory; TEST the exact place). Turning it off also turns it off in the user's normal chats. Tell the user this; they choose in Q15.
@@ -393,6 +393,7 @@ Show the user the plan for this phase in one message (what you will create, copy
   shared/                 risk.md, routes.md, models.md (from templates)
   scripts/hooks/          shipped, with tests/
   scripts/lint/           shipped: the improver's checks
+  scripts/board/          shipped: the board's local server, with tests/
   scheduled/              .claude/settings.json (templates/settings-scheduled.json); the sweep and weekly tasks open here
   lanes/                  empty until Phase 4
   agents-os-setup.md, quick-start.md, start-steps-*.md   keep; commit them
@@ -415,7 +416,7 @@ Show the user the plan for this phase in one message (what you will create, copy
 
 ## Phase 3: the board
 
-- Fill `board/lanes.json` (`user`, `backlog`, your own row) and start the board: ask the user to open the Browser pane in the desktop app, pick `board` from its Dev servers menu, and look at `http://127.0.0.1:8765/board/`. Python serves it from `.claude/launch.json` (PROVEN 1 Dec 2026).
+- Fill `board/lanes.json` (`user`, `backlog`, your own row) and start the board: ask the user to open the Browser pane in the desktop app, pick `board` from its Dev servers menu, and look at `http://127.0.0.1:8765/board/`. `.claude/launch.json` starts `scripts/board/serve.py`, which serves the folder to this computer only and refuses any request that names another host. Starting a server from `launch.json` is PROVEN 1 Dec 2026 (with `python -m http.server`); the script is new on 7 Dec 2026, so TEST it here. If the board does not load, tell the user what the Dev servers menu shows, and fall back to `python -m http.server 8765 --bind 127.0.0.1 --directory <folder>` in `launch.json` until it is fixed.
 - Show the user the page with two or three sample cards, one in "For <user>", then clear them.
 
 ## Phase 4: first lane, end to end

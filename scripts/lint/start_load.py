@@ -10,7 +10,8 @@ import json
 import os
 import re
 
-ROOT = os.environ.get("AGENTS_OS_ROOT") or (r"C:\agents-os" if os.name == "nt" else os.path.expanduser("~/agents-os"))
+# The repo root is two folders above this file (scripts/lint/). AGENTS_OS_ROOT overrides it.
+ROOT = os.environ.get("AGENTS_OS_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HOOK_ECHO = "# Chief of staff: role and files, loaded by the start hook\n"
 
 

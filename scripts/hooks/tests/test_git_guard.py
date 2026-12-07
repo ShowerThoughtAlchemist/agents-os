@@ -128,6 +128,15 @@ BLOCK = [
     ("PowerShell", "Get-ChildItem; git status"),
     ("PowerShell", "& “git” status"),
     ("PowerShell", "Invoke-Expression -Command 'git log'"),
+    # Mac and zsh wrappers that run the next word.
+    ("Bash", "xcrun git status"),
+    ("Bash", "xcrun --sdk macosx git status"),
+    ("Bash", "arch -arm64 git status"),
+    ("Bash", "caffeinate -i git status"),
+    ("Bash", "caffeinate -t 60 git status"),
+    ("Bash", "noglob git add *.md"),
+    ("Bash", "nocorrect git status"),
+    ("Bash", "gtimeout 5 git status"),
 ]
 
 # (tool, command) pairs that must pass.
@@ -180,6 +189,11 @@ PASS = [
     ("Bash", 'ls "C:/tools/git"'),
     ("Bash", "python -c \"print('git')\""),
     ("Bash", "find . -name '*.md' -exec grep -l git {} +"),
+    # Mac and zsh wrappers running something else.
+    ("Bash", "xcrun --find clang"),
+    ("Bash", "caffeinate -t 60 make"),
+    ("Bash", "arch"),
+    ("Bash", "noglob ls *.gitignore"),
 ]
 
 

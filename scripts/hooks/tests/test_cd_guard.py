@@ -33,14 +33,17 @@ def payload(command, tool="Bash", cwd=ROOT):
     }
 
 
-def run_hook(data, start=ROOT, env_dir=None):
-    """Run the hook. start=None passes no argument. env_dir sets CLAUDE_PROJECT_DIR."""
+def run_hook(data, start=ROOT, env_dir=None, home=None):
+    """Run the hook. start=None passes no argument. env_dir sets CLAUDE_PROJECT_DIR.
+    home sets HOME (and USERPROFILE, which Windows reads) for ~ and $HOME."""
     if not isinstance(data, bytes):
         data = json.dumps(data).encode("utf-8")
     env = dict(os.environ)
     env.pop("CLAUDE_PROJECT_DIR", None)
     if env_dir is not None:
         env["CLAUDE_PROJECT_DIR"] = env_dir
+    if home is not None:
+        env["HOME"] = env["USERPROFILE"] = home
     args = [sys.executable, "-I", SCRIPT] + ([start] if start is not None else [])
     return subprocess.run(args, input=data, capture_output=True, timeout=30, env=env)
 
@@ -238,6 +241,60 @@ class CdGuardMacPaths(unittest.TestCase):
         lane = "/Users/sam/agents-os/lanes/iris-seo"
         self.check("cd /Users/sam/agents-os/lanes/iris-seo", False, start=lane)
         self.check("cd /Users/sam/agents-os", True, start=lane)
+
+
+class CdGuardHomeForms(unittest.TestCase):
+    """~/x and $HOME/x are the start folder when they expand to it."""
+    MROOT = "/Users/sam/agents-os"
+    HOME = "/Users/sam"
+
+    def check(self, command, blocked, start=None, home=HOME):
+        p = run_hook(payload(command, cwd=self.MROOT), start=start or self.MROOT, home=home)
+        self.assertEqual(p.returncode, 2 if blocked else 0,
+                         "%r (stderr %r)" % (command, p.stderr))
+
+    def test_tilde_own_folder_allows(self):
+        self.check("cd ~/agents-os && ls", False)
+        self.check("cd ~/agents-os/", False)
+
+    def test_home_variable_own_folder_allows(self):
+        self.check('cd "$HOME/agents-os"', False)
+        self.check("cd $HOME/agents-os", False)
+        self.check("cd ${HOME}/agents-os && ls", False)
+
+    def test_tilde_subfolder_blocks(self):
+        self.check("cd ~/agents-os/lanes", True)
+        self.check('cd "$HOME/agents-os/lanes/iris-seo"', True)
+
+    def test_tilde_other_folder_blocks(self):
+        self.check("cd ~", True)
+        self.check("cd ~/Documents", True)
+        self.check("cd $HOME", True)
+
+    def test_another_users_home_blocks(self):
+        self.check("cd ~sam/agents-os", True)
+        self.check("cd ~/agents-os", True, home="/Users/alex")
+
+    def test_quoted_tilde_is_a_folder_name(self):
+        self.check('cd "~/agents-os"', True)
+        self.check("cd '~/agents-os'", True)
+
+    def test_command_that_sets_home_blocks(self):
+        self.check("export HOME=/tmp; cd ~/agents-os", True)
+        self.check("HOME=/tmp; cd $HOME/agents-os", True)
+
+    def test_other_variables_still_block(self):
+        self.check("cd $HOMEBREW/agents-os", True)
+        self.check("cd $OLDPWD", True)
+
+    def test_lane_start_folder(self):
+        lane = "/Users/sam/agents-os/lanes/iris-seo"
+        self.check("cd ~/agents-os/lanes/iris-seo", False, start=lane)
+        self.check("cd ~/agents-os", True, start=lane)
+
+    def test_zsh_noglob_cd_blocks(self):
+        self.check("noglob cd /tmp", True)
+        self.check("caffeinate -i cd /tmp", True)
 
 
 class CdGuardInput(unittest.TestCase):

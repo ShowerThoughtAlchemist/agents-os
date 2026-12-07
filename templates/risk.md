@@ -26,7 +26,7 @@ Spend follows CLAUDE.md (Every task, Spend): known spend runs; a new spend is fl
 
 **Blocked outright, every session**
 - Reading or editing secrets files: `.env`, `.env.*`, `*.pem`, `*.key`, `~/.claude/.credentials.json`, anything in `~/.ssh/`.
-- `git push`. There is no remote.
+- `git push`. There is no remote, and a Git hook refuses every push.
 - <shopify-line>
 
 **Blocked in lanes**
