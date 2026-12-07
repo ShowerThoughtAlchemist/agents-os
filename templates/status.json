@@ -1,0 +1,11 @@
+{
+  "lane": "<lane id from board/lanes.json>",
+  "name": "<lane name>",
+  "brief": "",
+  "plan": "",
+  "step": "",
+  "state": "idle",
+  "time": "",
+  "report": "",
+  "script": ""
+}

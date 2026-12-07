@@ -1,0 +1,66 @@
+{
+  "model": "claude-opus-5-5",
+  "effortLevel": "medium",
+  "autoMemoryEnabled": false,
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "0"
+  },
+  "permissions": {
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(//c/**/.env)",
+      "Read(//c/**/.env.*)",
+      "Read(//c/**/*.pem)",
+      "Read(//c/**/*.key)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.ssh/**)",
+      "Edit(//c/**/.env)",
+      "Edit(//c/**/.env.*)",
+      "Edit(//c/**/*.pem)",
+      "Edit(//c/**/*.key)",
+      "Edit(~/.claude/.credentials.json)",
+      "Edit(~/.ssh/**)",
+      "Bash(git)",
+      "Bash(git *)",
+      "PowerShell(git)",
+      "PowerShell(git *)",
+      "Bash(git.exe)",
+      "Bash(git.exe *)",
+      "PowerShell(git.exe)",
+      "PowerShell(git.exe *)"
+    ],
+    "ask": []
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "C:\\agents-os\\scripts\\hooks\\git_guard.py"],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "C:\\agents-os\\scripts\\hooks\\cd_guard.py", "C:\\agents-os\\lanes\\<lane-folder>"],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "C:\\agents-os\\scripts\\hooks\\plan_guard.py", "C:\\agents-os\\lanes\\<lane-folder>"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

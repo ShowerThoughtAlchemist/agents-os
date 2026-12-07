@@ -1,0 +1,7 @@
+{
+  "user": "<user-name>",
+  "backlog": "<cos-folder>/backlog.json",
+  "lanes": [
+    {"id": "cos", "name": "<cos-name>", "role": "Chief of staff", "folder": "<cos-folder>", "session": "<cos-session-name>", "colour": "#64748b", "open": true}
+  ]
+}

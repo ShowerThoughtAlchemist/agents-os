@@ -1,0 +1,30 @@
+{
+  "model": "haiku",
+  "autoMemoryEnabled": false,
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "0"
+  },
+  "permissions": {
+    "allow": [
+      "Read(/<agents-os-path>/**)",
+      "Glob",
+      "Grep",
+      "ToolSearch",
+      "mcp__ccd_session_mgmt__list_sessions",
+      "mcp__ccd_session_mgmt__send_message",
+      "Bash(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    ],
+    "deny": [
+      "Edit(~/**)",
+      "Agent",
+      "WebFetch",
+      "WebSearch",
+      "Read(~/**/.env)",
+      "Read(~/**/.env.*)",
+      "Read(~/**/*.pem)",
+      "Read(~/**/*.key)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.ssh/**)"
+    ]
+  }
+}

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agents-os board</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --col: #eef0f3; --text: #1f2937; --muted: #6b7280;
+  --line: #d9dde3; --warn: #b45309; --warn-bg: #fef3c7; --btn: #ffffff; --btn-on: #e0e7ff;
+  --grey-lane: #9ca3af;
+  --s-idle: #6b7280; --s-running: #2563eb; --s-waiting: #d97706; --s-blocked: #dc2626;
+  --s-stopped: #9f1239; --s-done: #16a34a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418; --panel: #1b1f25; --col: #161a1f; --text: #e5e7eb; --muted: #9ca3af;
+    --line: #2d333b; --warn: #fbbf24; --warn-bg: #3a2e0c; --btn: #1b1f25; --btn-on: #27304a;
+    --grey-lane: #6b7280;
+    --s-idle: #9ca3af; --s-running: #60a5fa; --s-waiting: #fbbf24; --s-blocked: #f87171;
+    --s-stopped: #fb7185; --s-done: #4ade80;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header h1 { font-size: 16px; margin: 0; }
+#refreshed { color: var(--muted); font-size: 12px; }
+#foruser-btn { margin-left: auto; font: inherit; padding: 4px 12px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--btn); color: var(--text); cursor: pointer; }
+#foruser-btn[aria-pressed="true"] { background: var(--btn-on); }
+#warnings { width: 100%; }
+#warnings:empty { display: none; }
+.warn { color: var(--warn); background: var(--warn-bg); font-size: 12px; padding: 2px 8px;
+  border-radius: 4px; margin-top: 4px; }
+main { padding: 12px 16px 24px; }
+#lanes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--grey-lane);
+  border-radius: 6px; padding: 6px 10px; min-width: 200px; max-width: 360px; flex: 1 1 220px; }
+.chip.stale { border-color: var(--warn); background: var(--warn-bg); }
+.chip-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chip-name { font-weight: 600; }
+.chip-step { font-size: 12px; margin-top: 2px; word-break: break-word; }
+.chip-time { font-size: 12px; color: var(--muted); }
+.stale-tag { font-size: 11px; font-weight: 600; color: var(--warn); }
+.badge { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 8px;
+  color: #fff; background: var(--s-idle); text-transform: lowercase; }
+.badge.running { background: var(--s-running); } .badge.waiting { background: var(--s-waiting); }
+.badge.blocked { background: var(--s-blocked); } .badge.stopped { background: var(--s-stopped); }
+.badge.done { background: var(--s-done); }
+@media (prefers-color-scheme: dark) { .badge { color: #111; } }
+#foruser { margin-bottom: 12px; }
+#foruser[hidden] { display: none; }
+.fm-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.fm-card { flex: 0 0 240px; background: var(--panel); border: 1px solid var(--line);
+  border-left: 5px solid var(--grey-lane); border-radius: 6px; padding: 8px 10px; }
+.fm-num { font-weight: 700; font-size: 18px; margin-right: 6px; }
+.fm-empty { color: var(--muted); font-size: 13px; }
+#board { display: flex; gap: 10px; overflow-x: auto; align-items: flex-start; padding-bottom: 8px; }
+.column { flex: 1 1 200px; min-width: 200px; background: var(--col); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px; }
+.column.collapsed { flex: 0 0 140px; min-width: 140px; }
+.col-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600;
+  font-size: 13px; margin: 0 2px 8px; }
+.col-count { color: var(--muted); font-weight: 400; }
+.col-toggle { font: inherit; font-weight: 600; background: none; border: none; color: var(--text);
+  cursor: pointer; padding: 0; display: flex; gap: 6px; width: 100%; justify-content: space-between; }
+.card { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--grey-lane);
+  border-radius: 6px; padding: 7px 9px; margin-bottom: 8px; }
+.card.unknown { opacity: .75; }
+.card-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.card-id { font-weight: 600; color: var(--text); }
+.card-title { margin: 3px 0; word-break: break-word; }
+.meta { font-size: 12px; color: var(--muted); word-break: break-word; }
+.mono { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: 11px; }
+.empty { color: var(--muted); font-size: 12px; padding: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>agents-os board</h1>
+  <span id="refreshed">loading...</span>
+  <button id="foruser-btn" type="button" aria-pressed="false" data-act="foruser">For you</button>
+  <div id="warnings"></div>
+</header>
+<main>
+  <div id="lanes"></div>
+  <section id="foruser" hidden></section>
+  <div id="board"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var POLL_MS = 5000;
+  var COLUMNS = [
+    { key: 'backlog', label: 'Backlog' },
+    { key: 'todo', label: 'To do' },
+    { key: 'doing', label: 'Doing' },
+    { key: 'review', label: 'For review' },
+    { key: 'for-user', label: 'For you' },
+    { key: 'done', label: 'Done' }
+  ];
+  var ACTIVE = { running: 1, waiting: 1, blocked: 1, stopped: 1 };
+  var ui = { forUserOpen: false, doneOpen: false };
+  var userName = 'you';  // from board/lanes.json, key user
+  try { // per-viewer convenience only
+    var saved = JSON.parse(localStorage.getItem('agentsos-board-ui') || '{}');
+    ui.forUserOpen = !!saved.forUserOpen; // Done always starts collapsed (spec); its state lives in memory only
+  } catch (e) {}
+  function saveUi() { try { localStorage.setItem('agentsos-board-ui', JSON.stringify({ forUserOpen: ui.forUserOpen })); } catch (e) {} }
+
+  var cache = {};          // last good parse per path
+  var lastGood = null;     // Date of last refresh where lanes and backlog both loaded
+  var lastHtml = {};       // last rendered html per region
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function str(v) { return v == null ? '' : String(v); }
+  function cut(s, n) { s = str(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; }
+  function safeColour(c) { return /^#[0-9a-fA-F]{3,8}$/.test(str(c)) ? c : ''; }
+  function normBrief(b) {
+    return str(b).trim().replace(/\\/g, '/').toLowerCase()
+      .replace(/^.*?\/agents-os\//, '').replace(/^\.?\//, '');
+  }
+  function parseTime(t) {
+    t = str(t).trim(); if (!t) return null;
+    t = t.replace(/(\.\d{3})\d+/, '$1');
+    var d = new Date(t); return isNaN(d.getTime()) ? null : d;
+  }
+  function ago(d) {
+    if (!d) return '';
+    var m = Math.floor((Date.now() - d.getTime()) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    var h = Math.floor(m / 60);
+    if (h < 48) return h + ' h ago';
+    return Math.floor(h / 24) + ' days ago';
+  }
+  function clock(d) {
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  // Fetch one JSON file. Returns {data, warn}. Falls back to the last good copy on failure.
+  function load(path) {
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 4000) : null;
+    return fetch(path, { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (txt) {
+      if (timer) clearTimeout(timer);
+      if (txt.charCodeAt(0) === 0xFEFF) txt = txt.slice(1);
+      var data = JSON.parse(txt);
+      if (!data || typeof data !== 'object') throw new Error('not an object');
+      cache[path] = data;
+      return { data: data, ok: true };
+    }).catch(function (e) {
+      if (timer) clearTimeout(timer);
+      if (e && e.name === 'AbortError') e = new Error('no answer in 4 s');
+      return { data: cache[path] || null, ok: false,
+        warn: path + ': ' + (e && e.message ? e.message : 'unreadable') + (cache[path] ? ' (showing last good copy)' : '') };
+    });
+  }
+
+  function refresh() {
+    var warnings = [];
+    load('/board/lanes.json').then(function (lanesRes) {
+      var backPath = '/' + str((lanesRes.data && lanesRes.data.backlog) || 'cos/backlog.json').trim().replace(/\\/g, '/').replace(/^\/+/, '');
+      if (lanesRes.data && str(lanesRes.data.user).trim()) userName = str(lanesRes.data.user).trim();
+      return load(backPath).then(function (backRes) { return [lanesRes, backRes, backPath]; });
+    }).then(function (res) {
+      var lanesRes = res[0], backRes = res[1], backPath = res[2];
+      if (lanesRes.warn) warnings.push(lanesRes.warn);
+      if (backRes.warn) warnings.push(backRes.warn);
+      var lanes = (lanesRes.data && Array.isArray(lanesRes.data.lanes)) ? lanesRes.data.lanes : [];
+      if (lanesRes.data && !Array.isArray(lanesRes.data.lanes)) warnings.push('/board/lanes.json: no "lanes" list');
+      var open = lanes.filter(function (l) { return l && l.open === true && str(l.folder).trim(); });
+      return Promise.all(open.map(function (l) {
+        var folder = str(l.folder).trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+        return load('/' + folder + '/status.json');
+      })).then(function (sres) {
+        var statuses = {};
+        open.forEach(function (l, i) {
+          if (sres[i].warn) warnings.push(sres[i].warn);
+          statuses[str(l.id)] = sres[i].data;
+        });
+        if (lanesRes.ok && backRes.ok) lastGood = new Date();
+        render(lanes, open, statuses, backRes.data || {}, warnings, backPath);
+      });
+    }).catch(function (e) {
+      warnings.push('board error: ' + (e && e.message ? e.message : e));
+      setHtml('warnings', warnings.map(function (w) { return '<div class="warn">' + esc(w) + '</div>'; }).join(''));
+    }).then(function () { setTimeout(refresh, POLL_MS); });
+  }
+
+  // Replace a region's html only when it changed; keep scroll positions.
+  function setHtml(id, html) {
+    if (lastHtml[id] === html) return;
+    var el = document.getElementById(id);
+    var winY = window.scrollY, winX = window.scrollX;
+    var scrolls = [];
+    [el].concat(Array.prototype.slice.call(el.querySelectorAll('[data-scroll]'))).forEach(function (n) {
+      scrolls.push({ key: n === el ? '' : n.getAttribute('data-scroll'), l: n.scrollLeft, t: n.scrollTop });
+    });
+    el.innerHTML = html;
+    lastHtml[id] = html;
+    scrolls.forEach(function (s) {
+      var n = s.key ? el.querySelector('[data-scroll="' + s.key + '"]') : el;
+      if (n) { n.scrollLeft = s.l; n.scrollTop = s.t; }
+    });
+    if (window.scrollY !== winY || window.scrollX !== winX) window.scrollTo(winX, winY);
+  }
+
+  function badge(state) {
+    var s = str(state).toLowerCase() || 'unknown';
+    return '<span class="badge ' + esc(s) + '">' + esc(s) + '</span>';
+  }
+
+  function render(lanes, open, statuses, backlog, warnings, backPath) {
+    var fetchWarnings = warnings.slice();
+    lastRender = function () { render(lanes, open, statuses, backlog, fetchWarnings.slice(), backPath); };
+    COLUMNS.forEach(function (c) { if (c.key === 'for-user') c.label = 'For ' + userName; });
+    var laneById = {};
+    lanes.forEach(function (l) { if (l && l.id != null) laneById[str(l.id)] = l; });
+
+    // Lanes strip
+    var chips = open.map(function (l) {
+      var s = statuses[str(l.id)];
+      var col = safeColour(l.colour);
+      var style = col ? ' style="border-left-color:' + esc(col) + '"' : '';
+      if (!s) {
+        return '<div class="chip"' + style + '><div class="chip-top"><span class="chip-name">' + esc(l.name || l.id) +
+          '</span>' + badge('no status') + '</div></div>';
+      }
+      var state = str(s.state).toLowerCase();
+      var d = parseTime(s.time);
+      var stale = state === 'running' && d && (Date.now() - d.getTime() > 60 * 60000);  // same rule as the sweep
+      var step = str(s.step);
+      return '<div class="chip' + (stale ? ' stale' : '') + '"' + style + '>' +
+        '<div class="chip-top"><span class="chip-name">' + esc(l.name || l.id) + '</span>' + badge(state || 'unknown') +
+        (stale ? '<span class="stale-tag">stale?</span>' : '') +
+        '<span class="chip-time">' + esc(ago(d)) + '</span></div>' +
+        (step ? '<div class="chip-step" title="' + esc(step) + '">' + esc(cut(step, 90)) + '</div>' : '') +
+        '</div>';
+    }).join('');
+    setHtml('lanes', chips || '<div class="empty">No open lanes.</div>');
+
+    // Cards and their effective column
+    var cards = Array.isArray(backlog.cards) ? backlog.cards.filter(function (c) { return c && typeof c === 'object'; }) : [];
+    if (backlog && Object.keys(backlog).length && !Array.isArray(backlog.cards)) warnings.push(backPath + ': no "cards" list');
+    var cardById = {};
+    cards.forEach(function (c) { if (c.id != null) cardById[str(c.id)] = c; });
+    var statusList = Object.keys(statuses).map(function (k) { return statuses[k]; }).filter(Boolean);
+    var placed = cards.map(function (c, i) {
+      var col = str(c.column).trim().toLowerCase();
+      var known = COLUMNS.some(function (x) { return x.key === col; });
+      if (!known) { warnings.push('card ' + str(c.id) + ': unknown column "' + str(c.column) + '", shown in Backlog'); col = 'backlog'; }
+      var badgeState = '';
+      var cb = normBrief(c.brief);
+      if (cb) {
+        statusList.forEach(function (s) {
+          if (normBrief(s.brief) !== cb) return;
+          var st = str(s.state).toLowerCase();
+          if (st === 'done' && str(s.report).trim() && col !== 'done') { col = 'review'; badgeState = ''; }
+          else if (col !== 'review' && (col === 'todo' || col === 'doing') && ACTIVE[st]) { col = 'doing'; badgeState = st; }
+        });
+      }
+      return { card: c, col: col, state: badgeState, idx: i };
+    });
+
+    function ordered(key, orderList) {
+      var list = placed.filter(function (p) { return p.col === key; });
+      if (!Array.isArray(orderList)) return list;
+      var pos = {};
+      orderList.forEach(function (id, i) { if (!(str(id) in pos)) pos[str(id)] = i; });
+      return list.sort(function (a, b) {
+        var pa = pos[str(a.card.id)], pb = pos[str(b.card.id)];
+        var ia = pa === undefined ? Infinity : pa, ib = pb === undefined ? Infinity : pb;
+        return ia !== ib ? ia - ib : a.idx - b.idx;
+      });
+    }
+    var orders = { backlog: backlog.backlog_order, todo: backlog.todo_order, 'for-user': backlog.for_user_order };
+
+    function laneInfo(c) {
+      var l = laneById[str(c.lane)];
+      return { known: !!l, name: l ? (l.name || l.id) : (str(c.lane) || 'no lane'), colour: l ? safeColour(l.colour) : '' };
+    }
+    function blocksHtml(c) {
+      var ids = str(c.blocks).split(/[\s,;]+/).filter(Boolean);
+      if (!ids.length) return '';
+      return '<div class="meta">blocks: ' + ids.map(function (id) {
+        var t = cardById[id] ? ' ' + cut(cardById[id].title, 40) : '';
+        return esc(id + t);
+      }).join('; ') + '</div>';
+    }
+    function cardHtml(p) {
+      var c = p.card, li = laneInfo(c);
+      var style = li.colour ? ' style="border-left-color:' + esc(li.colour) + '"' : '';
+      var brief = str(c.brief).trim(), due = str(c.due).trim();
+      return '<div class="card' + (li.known ? '' : ' unknown') + '"' + style + '>' +
+        '<div class="card-top"><span class="card-id">' + esc(c.id) + '</span><span>' + esc(li.name) + '</span>' +
+        (p.state ? badge(p.state) : '') + '</div>' +
+        '<div class="card-title">' + esc(c.title) + '</div>' +
+        (brief ? '<div class="meta mono">' + esc(brief) + '</div>' : '') +
+        blocksHtml(c) +
+        (due ? '<div class="meta">due ' + esc(due) + '</div>' : '') +
+        '</div>';
+    }
+
+    // Board
+    var boardHtml = COLUMNS.map(function (col) {
+      var list = ordered(col.key, orders[col.key]);
+      if (col.key === 'done') {
+        return '<div class="column' + (ui.doneOpen ? '' : ' collapsed') + '" data-scroll="col-done">' +
+          '<div class="col-head"><button class="col-toggle" type="button" data-act="done" aria-expanded="' + ui.doneOpen + '">' +
+          '<span>' + (ui.doneOpen ? '▾ ' : '▸ ') + 'Done</span><span class="col-count">' + list.length + '</span></button></div>' +
+          (ui.doneOpen ? (list.map(cardHtml).join('') || '<div class="empty">Empty</div>') : '') + '</div>';
+      }
+      return '<div class="column" data-scroll="col-' + col.key + '"><div class="col-head"><span>' + esc(col.label) +
+        '</span><span class="col-count">' + list.length + '</span></div>' +
+        (list.map(cardHtml).join('') || '<div class="empty">Empty</div>') + '</div>';
+    }).join('');
+    setHtml('board', boardHtml);
+
+    // For-the-user strip
+    var fm = ordered('for-user', orders['for-user']);
+    var btn = document.getElementById('foruser-btn');
+    btn.textContent = 'For ' + userName + ' (' + fm.length + ')';
+    btn.setAttribute('aria-pressed', String(ui.forUserOpen));
+    var fmEl = document.getElementById('foruser');
+    fmEl.hidden = !ui.forUserOpen;
+    setHtml('foruser', fm.length ? '<div class="fm-strip" data-scroll="fm">' + fm.map(function (p, i) {
+      var c = p.card, li = laneInfo(c);
+      var style = li.colour ? ' style="border-left-color:' + esc(li.colour) + '"' : '';
+      return '<div class="fm-card"' + style + '><div class="card-top"><span class="fm-num">' + (i + 1) + '</span>' +
+        '<span class="card-id">' + esc(c.id) + '</span></div><div class="card-title">' + esc(c.title) + '</div>' +
+        (blocksHtml(c) || '<div class="meta">blocks: nothing</div>') +
+        (str(c.due).trim() ? '<div class="meta">due ' + esc(c.due) + '</div>' : '') + '</div>';
+    }).join('') + '</div>' : '<div class="fm-empty">Nothing for ' + esc(userName) + '.</div>');
+
+    // Header
+    document.getElementById('refreshed').textContent = lastGood ? 'refreshed ' + clock(lastGood) : 'no good refresh yet';
+    setHtml('warnings', warnings.map(function (w) { return '<div class="warn">' + esc(w) + '</div>'; }).join(''));
+  }
+
+  var lastRender = null;
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'foruser') ui.forUserOpen = !ui.forUserOpen;
+    else if (act === 'done') ui.doneOpen = !ui.doneOpen;
+    else return;
+    saveUi();
+    if (lastRender) lastRender();
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>

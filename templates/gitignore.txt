@@ -1,0 +1,23 @@
+# Google Drive for desktop
+.tmp.driveupload/
+.tmp.drivedownload/
+desktop.ini
+
+# Per-session approvals stay out of history
+.claude/settings.local.json
+**/.claude/settings.local.json
+
+# Worktrees (lanes do not use them)
+.claude/worktrees/
+
+# Secrets never enter the repo
+.env
+.env.*
+*.pem
+*.key
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Staged inputs that hold raw data: add each one here by path
