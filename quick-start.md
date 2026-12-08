@@ -2,6 +2,8 @@
 
 **What it is.** agents-os is a small team of Claude agents that works for you, inside the Claude desktop app. One agent is your chief of staff (CoS). You give it your work; it plans each task, hands it to the right specialist, checks the result, and brings you only what needs you. Each specialist (a "lane") owns one part of your job, keeps its own notes, and gets better each time you correct it.
 
+**How it runs: loops inside loops.** Everything in agents-os is an agentic loop: do the work, check it, fix it, repeat until the check passes. You and your CoS run the outer loop. Your CoS and the lanes run the next one, briefs out and reports back. Each lane runs its own loop on every task, and inside a lane, a worker and a reviewer go back and forth until nothing is left to fix. A learning loop around all of it turns what each task taught into better rules. The README shows the full picture.
+
 **What you will have at the end of setup:**
 - A CoS you have named, that knows your job, your tools and how you like to be written to.
 - Your first lane, open and tested end to end on one real task of yours.
