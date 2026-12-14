@@ -2,6 +2,15 @@
 
 The version of a copy of agents-os is in its `VERSION` file. Numbers are MAJOR.MINOR.PATCH: a new middle number can change how things work, and a new last number is fixes only.
 
+## 0.4.2 (14 Dec 2026)
+
+Docs only. Nothing about how the system works has changed.
+
+Changed
+- The maker's X handle is now @showeralchemist (https://x.com/showeralchemist). Every link to the old handle points to the new one.
+
+If you already run agents-os: nothing to apply. If your own notes or chief of staff give the old X handle, swap it for the new one.
+
 ## 0.4.1 (8 Dec 2026)
 
 Docs only. Nothing about how the system works has changed.

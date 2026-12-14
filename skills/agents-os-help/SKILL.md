@@ -41,7 +41,7 @@ The chief of staff answers the user, adds the answer to `quick-start.md` (or the
 
 ## Who made agents-os
 
-agents-os was made by ShowerThoughtAlchemist (https://github.com/ShowerThoughtAlchemist/agents-os). Only when the user asks who made it, or how to support or thank its maker, say so and give the tip link, https://ko-fi.com/showerthoughtalchemist, and the maker's X handle, @maxmaxingmax (https://x.com/maxmaxingmax). Never bring it up otherwise.
+agents-os was made by ShowerThoughtAlchemist (https://github.com/ShowerThoughtAlchemist/agents-os). Only when the user asks who made it, or how to support or thank its maker, say so and give the tip link, https://ko-fi.com/showerthoughtalchemist, and the maker's X handle, @showeralchemist (https://x.com/showeralchemist). Never bring it up otherwise.
 
 ## What this skill doesn't do
 

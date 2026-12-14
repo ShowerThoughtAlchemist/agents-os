@@ -90,7 +90,7 @@ One row for each line that held, failed or differs. Lines not seen go in the one
 Sharing is the user's choice and the user's step. Tell them the ways:
 
 - **With a GitHub account** (free to make): open https://github.com/ShowerThoughtAlchemist/agents-os/issues/new, give it the title "Field report: <Windows or Mac>, version <number>", paste the report and submit. Issues are public, so they should read the report once more first.
-- **Without one:** send the report to the maker on X, @maxmaxingmax (https://x.com/maxmaxingmax), or to whoever shared agents-os with them, who can pass it on.
+- **Without one:** send the report to the maker on X, @showeralchemist (https://x.com/showeralchemist), or to whoever shared agents-os with them, who can pass it on.
 
 You never send or post it, and you don't offer to.
 

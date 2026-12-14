@@ -19,7 +19,7 @@ The kit's other files sit beside this one: `templates/` (with `mac/` for a Mac),
 Help improve agents-os for others. Use the help-improve-agents-os skill: from your records and from how the system runs day to day, write the field report on every line marked TEST in agents-os-setup.md. Don't run any tests. No personal data.
 ```
 
-You test nothing for it. You work out which TEST lines have held, which failed and which never came up, from what is already on record and from the system working as a whole, and write a short report. It holds no personal data: no names, no company, no file contents, nothing about the user's work. It only says how well the system runs and whether the TEST lines behave as written. The user reads it first. If they want to share it with the maker, they post it as a new issue at https://github.com/ShowerThoughtAlchemist/agents-os/issues (a free GitHub account is needed), or send it to the maker on X, @maxmaxingmax (https://x.com/maxmaxingmax), or to whoever shared agents-os with them. You never send it.
+You test nothing for it. You work out which TEST lines have held, which failed and which never came up, from what is already on record and from the system working as a whole, and write a short report. It holds no personal data: no names, no company, no file contents, nothing about the user's work. It only says how well the system runs and whether the TEST lines behave as written. The user reads it first. If they want to share it with the maker, they post it as a new issue at https://github.com/ShowerThoughtAlchemist/agents-os/issues (a free GitHub account is needed), or send it to the maker on X, @showeralchemist (https://x.com/showeralchemist), or to whoever shared agents-os with them. You never send it.
 
 ## Rules for this build
 
@@ -378,7 +378,7 @@ How the system runs:
 
 Then, in a second short message: sort the user's work with the sorting test, propose two to four starter lanes (each with its roles, shared roles and skills), say which opens first and why, propose a name for that lane (short, unusual, unlikely to clash with a colleague's name), and ask which connectors it loads. Number these on from Q19. Wait for the answers.
 
-Once the user has answered, and before you start Phase 2, tell them once, in one short line: agents-os is free and open source, made by ShowerThoughtAlchemist, and if it saves them time they can leave a tip at https://ko-fi.com/showerthoughtalchemist. When you create your `notes.md` in Phase 2, add one line: "Tip link shown at setup on <date>." Never mention it again on your own, and skip it if your notes already show it. If the user later asks who made agents-os or how to support it, give the link, and the maker's X handle, @maxmaxingmax (https://x.com/maxmaxingmax).
+Once the user has answered, and before you start Phase 2, tell them once, in one short line: agents-os is free and open source, made by ShowerThoughtAlchemist, and if it saves them time they can leave a tip at https://ko-fi.com/showerthoughtalchemist. When you create your `notes.md` in Phase 2, add one line: "Tip link shown at setup on <date>." Never mention it again on your own, and skip it if your notes already show it. If the user later asks who made agents-os or how to support it, give the link, and the maker's X handle, @showeralchemist (https://x.com/showeralchemist).
 
 ## Phase 2: foundations
 

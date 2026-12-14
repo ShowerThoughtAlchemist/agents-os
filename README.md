@@ -77,13 +77,13 @@ The loops are written into the files, not into any one chat: `templates/claude-r
 
 ## Status
 
-Version 0.4.1. See [`CHANGELOG.md`](CHANGELOG.md).
+Version 0.4.2. See [`CHANGELOG.md`](CHANGELOG.md).
 
 agents-os grew out of one person's live system on Windows (November and December 2026). The Windows steps come from that run. The Mac option is new and hasn't been walked through on a live Mac yet. Anything marked TEST in `agents-os-setup.md` is still unproven, and your chief of staff checks it on your machine as it builds.
 
 ## Support
 
-If agents-os saves you time, you can leave a tip: [ko-fi.com/showerthoughtalchemist](https://ko-fi.com/showerthoughtalchemist). The maker is on X as [@maxmaxingmax](https://x.com/maxmaxingmax).
+If agents-os saves you time, you can leave a tip: [ko-fi.com/showerthoughtalchemist](https://ko-fi.com/showerthoughtalchemist). The maker is on X as [@showeralchemist](https://x.com/showeralchemist).
 
 ## Contributing and licence
 
